@@ -1,0 +1,40 @@
+name: Bug
+description: Text is parsed or reported wrongly, an NLX program misbehaves, or the plugin does not build or load
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      description: "`VersionName` in `UnrealNodeLang.uplugin`, or the commit"
+      placeholder: 0.8.0
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Engine and platform
+      placeholder: UE 5.9.0, Win64 (MSVC 14.x) / Linux / Mac
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: The smallest text that shows it
+      description: The `.ng` file, or the NLX expression and the environment it is compiled against
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: The call you made (parse, dialect check, compile, evaluate) and its result
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: "The diagnostics (`file:line: error: ...`), `LogNodeLang` lines, or the build error"
+      render: text

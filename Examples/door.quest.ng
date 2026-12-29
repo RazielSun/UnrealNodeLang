@@ -1,0 +1,7 @@
+#! nodelang 0.5 quest
+# A made-up "quest" dialect: NodeLang gives the syntax, Specs/Examples/NodeLangQuickStartSpec.cpp gives it a meaning.
+
+## The player reads the note first.
+note = Step("Read the note")
+key = Step("Find the key", after: note)
+door = Step("Open the door", after: key, reward: 50)

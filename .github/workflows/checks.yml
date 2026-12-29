@@ -1,0 +1,38 @@
+# The checks that need no engine. Tools/check_plugin.py builds the plugin and runs its Unreal tests; it needs an engine,
+# so its last result is recorded in the README ("What was run") instead of running here.
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 Tools/check_headers.py
+      - name: no machine paths or private names
+        run: |
+          if git ls-files -z | xargs -0 grep -IlEi '/home/[a-z0-9_]+/|[A-Z]:\\+(Users|Developer|WORK)\\'; then
+            echo "machine paths found"; exit 1
+          fi
+  library:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq cmake clang
+      - run: Tools/nl_lib_test.sh
+  vscode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq cmake
+      - run: Source/ThirdParty/NodeLangLibrary/editors/vscode/run_tests.sh

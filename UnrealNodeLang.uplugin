@@ -1,0 +1,20 @@
+{
+	"FileVersion": 3,
+	"Version": 5,
+	"VersionName": "0.8.0",
+	"FriendlyName": "UnrealNodeLang",
+	"Description": "Node graphs as plain text: the NodeLang format, parsed and checked with file:line diagnostics by the nodelang library, and NLX expressions compiled at import and run by a small VM. Your dialect gives the text its meaning.",
+	"Category": "Programming",
+	"CreatedBy": "Aleksandr Kardakov",
+	"CreatedByURL": "https://github.com/RazielSun",
+	"DocsURL": "https://github.com/RazielSun/UnrealNodeLang",
+	"SupportURL": "https://github.com/RazielSun/UnrealNodeLang/issues",
+	"CanContainContent": false,
+	"IsBetaVersion": true,
+	"Modules": [
+		{ "Name": "UnrealNodeLang", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "UnrealNodeLangCompiler", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "UnrealNodeLangEditor", "Type": "Editor", "LoadingPhase": "Default" },
+		{ "Name": "UnrealNodeLangTests", "Type": "Editor", "LoadingPhase": "Default" }
+	]
+}
