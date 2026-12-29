@@ -16,4 +16,8 @@
    renamed reflected type needs a redirect in `Config/DefaultUnrealNodeLang.ini`.
 5. In the pull request, say what you ran and what you could not check.
 
+**Where a pull request goes.** This repository is exported from a private one, where UnrealNodeLang is developed. Pull requests
+are welcome: a merged one is applied there and comes back with the next export, so its commit here may be replaced by
+the export's.
+
 Contributions are licensed under [MIT](LICENSE). There is no CLA.
